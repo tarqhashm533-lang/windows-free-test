@@ -1,0 +1,13 @@
+name: Windows Free Test
+on: [workflow_dispatch, push]
+jobs:
+  windows-test:
+    runs-on: windows-latest
+    steps:
+      - name: Verify Windows runner
+        shell: pwsh
+        run: |
+          Write-Host "Windows test started"
+          if ($env:RUNNER_OS -ne "Windows") { throw "Runner is not Windows" }
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsArchitecture
+          Write-Host "Windows test passed"
